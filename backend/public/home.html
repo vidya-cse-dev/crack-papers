@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crack Papers</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+    <span id="menu-icon" onclick="toggleDrawer(event)">☰</span>
+    <h2>Crack Papers</h2>
+</div>
+
+<div id="drawer" class="drawer">
+
+    <button onclick="toggleNightMode()">
+        🌙 Night Mode
+    </button>
+
+    <button onclick="shareApp()">
+        📤 Share App
+    </button>
+
+    <button onclick="rateUs()">
+        ⭐ Rate Us
+    </button>
+
+    <button onclick="logoutUser()">
+        🚪 Logout
+    </button>
+
+</div>
+
+<h1>Select Exam</h1>
+
+<button class="exam-btn" onclick="showPapers('KCET')">
+    KCET
+</button>
+
+<button class="exam-btn" onclick="showPapers('NEET')">
+    NEET
+</button>
+
+<button class="exam-btn" onclick="showPapers('JEE')">
+    JEE
+</button>
+
+<div id="papers-container"></div>
+
+<button
+id="back-btn"
+onclick="location.reload()"
+style="display:none;">
+← Back </button>
+
+<script src="home.js"></script>
+
+</body>
+</html>
