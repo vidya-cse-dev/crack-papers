@@ -22,18 +22,16 @@ async function loginUser(){
 
     const data = await response.json();
 
-    alert(data.message);
-
-    if(response.ok){
-
-        localStorage.setItem(
-            "isLoggedIn",
-            "true"
-        );
-
-        window.location.href =
-        "home.html";
-
+    if (!response.ok) {
+        alert(data.message);
+        return;
     }
+
+    localStorage.setItem(
+        "isLoggedIn",
+        "true"
+    );
+
+    window.location.href = "home.html";
 
 }
