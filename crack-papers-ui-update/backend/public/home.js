@@ -54,10 +54,14 @@ document.getElementById("back-btn")
 try {
 
     const response = await fetch("/api/papers");
+    if (!response.ok) {
+        throw new Error("Paper request failed with status " + response.status);
+    }
+
     const papers = await response.json();
 
     const filteredPapers = papers.filter(
-        paper => paper.exam.toUpperCase() === exam.toUpperCase()
+        paper => String(paper.exam).toUpperCase() === exam.toUpperCase()
     );
 
     const container = document.getElementById("papers-container");
@@ -69,21 +73,32 @@ try {
 
     filteredPapers.sort((a, b) => b.year - a.year);
 
-    container.innerHTML = `
-        <div class="years-grid">
-            ${filteredPapers.map(paper => `
-                <button
-                    class="year-btn"
-                    onclick="openPdf('${paper.pdfUrl}')">
-                    ${paper.year}
-                </button>
-            `).join("")}
-        </div>
-    `;
+    if (!filteredPapers.length) {
+        container.innerHTML = '<p class="state-msg">No papers are available for this exam yet.</p>';
+        return;
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "years-grid";
+
+    filteredPapers.forEach(paper => {
+        const link = document.createElement("a");
+        link.className = "year-btn";
+        link.href = paper.pdfUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = String(paper.year);
+        grid.appendChild(link);
+    });
+
+    container.appendChild(grid);
 
 } catch (error) {
 
-    console.log(error);
+    console.error("Could not load exam papers:", error);
+    document.getElementById("papers-container").innerHTML =
+        '<p class="state-msg" role="alert">Could not load papers. Please try again.</p>';
+
 
 }
 

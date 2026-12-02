@@ -73,8 +73,7 @@
             return m ? parseInt(m[0], 10) : null;
         }
         function urlOf(btn) {
-            var m = (btn.getAttribute("onclick") || "").match(/openPdf\('([^']*)'\)/);
-            return m ? m[1] : null;
+            return btn.getAttribute("href");
         }
 
         /* ----- stats + recent shelf ----- */

@@ -42,35 +42,58 @@ Crack Papers is a web application that provides previous year question papers fo
 
 ## Project Structure
 
+```text
 backend/
-├── models/
-├── routes/
-├── public/
-├── uploads/
-├── server.js
-├── package.json
-└── .env
+  models/
+  routes/
+  uploads/
+  server.js
+  package.json
+crack-papers-ui-update/
+  backend/public/
+    home.html
+    login.html
+    register.html
+    *.css
+    *.js
+```
+
+The Express server serves the UI from `crack-papers-ui-update/backend/public`.
+Paper records come from `/api/papers`, and their PDFs remain in `backend/uploads`.
 
 ## Installation
 
-1. Clone the repository
-
-bash
+1. Clone the repository:
+   ```bash
 git clone https://github.com/vidya-cse-dev/crack-papers.git
+   ```
 
-2. Install dependencies
+2. Install backend dependencies from the repository root:
+   ```bash
+npm install --prefix backend
+   ```
 
-bash
-npm install
-
-3. Create a .env file
-env
+3. Create `backend/.env`:
+   ```env
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
+   ```
 
-4. Start the server
-bash
-node server.js
+4. Start the app from the repository root:
+   ```bash
+npm start --prefix backend
+   ```
+
+5. Open `http://localhost:5000`.
+
+### Render deployment
+
+Set the service root directory to the repository root, leave it blank if Render
+uses the repository root by default, and use:
+
+* Build command: `npm install --prefix backend`
+* Start command: `npm start --prefix backend`
+* Environment variable: `MONGO_URI`
 
 ## Future Enhancements
 
