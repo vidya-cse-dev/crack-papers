@@ -4,51 +4,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2d7d6f">
     <title>Crack Papers</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="home.css">
 </head>
 <body>
+<script>try{if(localStorage.getItem("cpNightMode")==="true"){document.body.classList.add("night-mode");}}catch(e){}</script>
 
 <div class="container">
 
 <div class="header">
-    <span id="menu-icon" onclick="toggleDrawer(event)">☰</span>
-    <h2>Crack Papers</h2>
+    <span id="menu-icon" onclick="toggleDrawer(event)" role="button" tabindex="0" aria-label="Open menu">☰</span>
+    <h2>Crack <span class="accent">Papers</span></h2>
+    <button class="icon-btn" onclick="toggleNightMode()" aria-label="Toggle night mode" title="Night mode">🌙</button>
 </div>
 
 <div id="drawer" class="drawer">
 
+    <div class="drawer-brand">
+        <span class="drawer-logo">📄</span>
+        <span>
+            <strong>Crack Papers</strong>
+            <small>Your exam study desk</small>
+        </span>
+    </div>
+
     <button onclick="toggleNightMode()">
-        🌙 Night Mode
+        <span class="d-icon">🌙</span> Night Mode
     </button>
 
     <button onclick="shareApp()">
-        📤 Share App
+        <span class="d-icon">📤</span> Share App
     </button>
 
     <button onclick="rateUs()">
-        ⭐ Rate Us
+        <span class="d-icon">⭐</span> Rate Us
+    </button>
+
+    <button id="clear-history">
+        <span class="d-icon">🧹</span> Clear Recent
     </button>
 
     <button onclick="logoutUser()">
-        🚪 Logout
+        <span class="d-icon">🚪</span> Logout
     </button>
 
 </div>
+<div class="drawer-overlay"></div>
 
-<h1>Select Exam</h1>
+<section class="hero">
+    <p class="greeting" id="greeting">Welcome back 👋</p>
+    <h1>Select Exam</h1>
+    <p class="subtitle">Pick your exam, open a year, and start solving.</p>
+    <p class="papers-hint">Tap a sheet to open the question paper (PDF)</p>
+</section>
+
+<div class="stats" id="stats">
+    <div class="stat"><span class="stat-num" id="stat-total">–</span><span class="stat-label">Papers</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Exams</span></div>
+    <div class="stat"><span class="stat-num" id="stat-opened">0</span><span class="stat-label">Opened by you</span></div>
+</div>
+
+<div class="daily-tip" id="daily-tip">
+    <span class="daily-tip-label">💡 Tip of the day</span>
+    <span class="daily-tip-text" id="daily-tip-text"></span>
+</div>
+
+<div class="exam-list">
 
 <button class="exam-btn" onclick="showPapers('KCET')">
-    KCET
+    <span class="exam-top">
+        <span class="exam-icon">🎓</span>
+        <span class="exam-tag">State level</span>
+    </span>
+    <span class="exam-name">KCET</span>
+    <span class="exam-desc">Karnataka Common Entrance Test</span>
+    <span class="exam-meta" data-exam="KCET">Tap to browse</span>
+    <span class="exam-arrow">→</span>
 </button>
 
 <button class="exam-btn" onclick="showPapers('NEET')">
-    NEET
+    <span class="exam-top">
+        <span class="exam-icon">🩺</span>
+        <span class="exam-tag">Medical · National</span>
+    </span>
+    <span class="exam-name">NEET</span>
+    <span class="exam-desc">National Eligibility cum Entrance Test</span>
+    <span class="exam-meta" data-exam="NEET">Tap to browse</span>
+    <span class="exam-arrow">→</span>
 </button>
 
 <button class="exam-btn" onclick="showPapers('JEE')">
-    JEE
+    <span class="exam-top">
+        <span class="exam-icon">⚙️</span>
+        <span class="exam-tag">Engineering · National</span>
+    </span>
+    <span class="exam-name">JEE</span>
+    <span class="exam-desc">Joint Entrance Examination</span>
+    <span class="exam-meta" data-exam="JEE">Tap to browse</span>
+    <span class="exam-arrow">→</span>
 </button>
+
+</div>
+
+<section class="recent" id="recent" hidden>
+    <h3>Continue where you left off</h3>
+    <div class="recent-list" id="recent-list"></div>
+</section>
 
 <div id="papers-container"></div>
 
@@ -58,7 +124,12 @@ onclick="location.reload()"
 style="display:none;">
 ← Back </button>
 
+<p class="footer-note">Previous year papers for KCET, NEET &amp; JEE</p>
+
+</div>
+
 <script src="home.js"></script>
+<script src="ui.js"></script>
 
 </body>
 </html>

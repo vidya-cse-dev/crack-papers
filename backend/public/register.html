@@ -4,39 +4,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2d7d6f">
     <title>Crack Papers Register</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="register.css">
 </head>
 <body>
+<script>try{if(localStorage.getItem("cpNightMode")==="true"){document.body.classList.add("night-mode");}}catch(e){}</script>
 
+<div class="page">
+
+<aside class="brand-panel">
+    <span class="sheet s1"></span>
+    <span class="sheet s2"></span>
+    <span class="sheet s3"></span>
+
+    <div class="brand-top">
+        <span class="logo">📄</span>
+        <span>Crack<b>Papers</b></span>
+    </div>
+
+    <div class="brand-body">
+        <p class="brand-headline">Join today and<br>start practising.</p>
+        <p class="brand-sub">Previous year question papers for KCET, NEET and JEE, all in one place.</p>
+        <ul class="features">
+            <li>Year-wise question papers</li>
+            <li>Open any paper as a PDF</li>
+            <li>Day and night reading modes</li>
+        </ul>
+    </div>
+
+    <p class="tip" id="tip">💡 Start with the latest year, then work backwards.</p>
+</aside>
+
+<main class="form-panel">
 <div class="card">
 
-<h1>CrackPapers</h1>
+<h1>Create account</h1>
+<p class="tagline">It only takes a few seconds</p>
 
 <input type="text"
        id="name"
-       placeholder="Enter Name">
+       placeholder="Enter Name"
+       autocomplete="name">
 
 <input type="email"
        id="email"
-       placeholder="Enter Email">
+       placeholder="Enter Email"
+       autocomplete="email">
 
-<input type="password"
-       id="password"
-       placeholder="Enter Password">
+<div class="field">
+    <input type="password"
+           id="password"
+           placeholder="Enter Password"
+           autocomplete="new-password">
+    <button type="button" class="toggle-pass" aria-label="Show password">Show</button>
+</div>
 
-<button onclick="registerUser()">
+<button class="primary-btn" onclick="registerUser()">
     Register
 </button>
 
-<p>
+<p class="switch-text">
     Already have an account?
     <a href="login.html">Login</a>
 </p>
 
 </div>
+</main>
+
+</div>
 
 <script src="register.js"></script>
+<script src="ui.js"></script>
 
 </body>
 </html>
