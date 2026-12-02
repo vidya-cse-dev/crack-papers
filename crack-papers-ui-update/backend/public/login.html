@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2d7d6f">
+    <title>Crack Papers Login</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+<script>try{if(localStorage.getItem("cpNightMode")==="true"){document.body.classList.add("night-mode");}}catch(e){}</script>
+
+<div class="page">
+
+<aside class="brand-panel">
+    <span class="sheet s1"></span>
+    <span class="sheet s2"></span>
+    <span class="sheet s3"></span>
+
+    <div class="brand-top">
+        <span class="logo">📄</span>
+        <span>Crack<b>Papers</b></span>
+    </div>
+
+    <div class="brand-body">
+        <p class="brand-headline">Crack your exam,<br>one paper at a time.</p>
+        <p class="brand-sub">Previous year question papers for KCET, NEET and JEE, all in one place.</p>
+        <ul class="features">
+            <li>Year-wise question papers</li>
+            <li>Open any paper as a PDF</li>
+            <li>Day and night reading modes</li>
+        </ul>
+    </div>
+
+    <p class="tip" id="tip">💡 Start with the latest year, then work backwards.</p>
+</aside>
+
+<main class="form-panel">
+<div class="card">
+
+<h1>Welcome back</h1>
+<p class="tagline">Log in to continue practising</p>
+
+<input type="email"
+       id="email"
+       placeholder="Enter Email"
+       autocomplete="email">
+
+<div class="field">
+    <input type="password"
+           id="password"
+           placeholder="Enter Password"
+           autocomplete="current-password">
+    <button type="button" class="toggle-pass" aria-label="Show password">Show</button>
+</div>
+
+<button class="primary-btn" onclick="loginUser()">
+    Login
+</button>
+
+<p class="switch-text">
+    Don't have an account?
+    <a href="register.html">Sign Up</a>
+</p>
+
+</div>
+</main>
+
+</div>
+
+<script src="login.js"></script>
+<script src="ui.js"></script>
+
+</body>
+</html>
