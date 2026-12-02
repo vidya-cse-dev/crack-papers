@@ -1,6 +1,6 @@
 # Crack Papers
 
-Crack Papers is a web application that provides previous year question papers for KCET, NEET, and JEE examinations. Students can register, log in, browse exam-wise papers, and open PDF question papers year-wise.
+Crack Papers is a web application that provides previous year question papers for KCET, NEET, and JEE examinations. Students can register, log in, browse exam- and year-wise papers, and open local PDFs or direct external PDF files.
 
 ## Features
 
@@ -12,8 +12,9 @@ Crack Papers is a web application that provides previous year question papers fo
   * KCET
   * NEET
   * JEE
-* Year-wise Paper Selection
-* PDF Viewing Support
+* Direct 2025-2026 PDFs for KCET, NEET, and JEE
+* Year-wise paper selection
+* Local PDFs and external PDF links that do not require provider sign-in
 * Responsive User Interface
 * Navigation Drawer with:
 

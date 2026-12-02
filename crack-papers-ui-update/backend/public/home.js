@@ -60,7 +60,11 @@ try {
 
     const papers = await response.json();
 
-    const filteredPapers = papers.filter(
+    const externalPapers = Array.isArray(window.EXTERNAL_PAPERS)
+        ? window.EXTERNAL_PAPERS
+        : [];
+    const allPapers = papers.concat(externalPapers);
+    const filteredPapers = allPapers.filter(
         paper => String(paper.exam).toUpperCase() === exam.toUpperCase()
     );
 
@@ -78,18 +82,79 @@ try {
         return;
     }
 
+    const papersByYear = new Map();
+    filteredPapers.forEach(paper => {
+        const year = Number(paper.year);
+        if (!papersByYear.has(year)) {
+            papersByYear.set(year, []);
+        }
+        papersByYear.get(year).push(paper);
+    });
+
     const grid = document.createElement("div");
     grid.className = "years-grid";
 
-    filteredPapers.forEach(paper => {
-        const link = document.createElement("a");
-        link.className = "year-btn";
-        link.href = paper.pdfUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = String(paper.year);
-        grid.appendChild(link);
-    });
+    Array.from(papersByYear.keys())
+        .sort((a, b) => b - a)
+        .forEach(year => {
+            const yearPapers = papersByYear.get(year);
+            yearPapers.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+
+            const featured = yearPapers[0];
+            const featuredUrl = featured.url || featured.pdfUrl;
+            const card = document.createElement("div");
+            card.className = "year-item";
+
+            const yearLink = document.createElement("a");
+            yearLink.className = "year-btn" + (yearPapers.length > 1 ? " has-variants" : "");
+            yearLink.href = featuredUrl;
+            yearLink.target = "_blank";
+            yearLink.rel = "noopener noreferrer";
+            yearLink.dataset.year = String(year);
+            if (featured.external) {
+                yearLink.classList.add("external-paper");
+                yearLink.title = "External source: " + (featured.sourceName || "paper provider");
+            }
+            yearLink.setAttribute(
+                "aria-label",
+                exam + " " + year + " featured paper: " + (featured.label || "question paper")
+            );
+            yearLink.appendChild(document.createTextNode(String(year)));
+
+            if (featured.label) {
+                const featuredLabel = document.createElement("span");
+                featuredLabel.className = "featured-paper-title";
+                featuredLabel.textContent = featured.label;
+                yearLink.appendChild(featuredLabel);
+            }
+
+            card.appendChild(yearLink);
+
+            const variants = yearPapers.slice(1);
+            if (variants.length) {
+                const variantList = document.createElement("div");
+                variantList.className = "paper-variants";
+                variantList.setAttribute("aria-label", year + " paper variants");
+
+                variants.forEach(paper => {
+                    const link = document.createElement("a");
+                    link.className = "paper-link";
+                    link.href = paper.url || paper.pdfUrl;
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    link.dataset.year = String(year);
+                    link.textContent = paper.label || (exam + " " + year + " paper");
+                    if (paper.sourceName) {
+                        link.title = "External source: " + paper.sourceName;
+                    }
+                    variantList.appendChild(link);
+                });
+
+                card.appendChild(variantList);
+            }
+
+            grid.appendChild(card);
+        });
 
     container.appendChild(grid);
 

@@ -610,6 +610,61 @@ body.viewing-papers .exam-list{ display:none; }
     *{ animation:none !important; transition:none !important; }
 }
 
+/* ---------- Year sheets with multiple external variants ---------- */
+.year-item{ min-width:0; }
+.year-btn{ text-decoration:none; }
+.year-btn.has-variants::before{ content:"FEATURED PAPER"; }
+.year-btn.external-paper:not(.opened)::after{ content:"Open paper ↗"; }
+.featured-paper-title{
+    max-width:100%;
+    color:var(--muted);
+    font-family:'Inter','Segoe UI',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    line-height:1.35;
+    text-align:center;
+}
+.paper-variants{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    margin-top:10px;
+}
+.paper-link{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 12px;
+    border:1.5px solid var(--border);
+    border-radius:11px;
+    background:var(--surface);
+    color:var(--text);
+    font-size:12px;
+    font-weight:600;
+    line-height:1.4;
+    text-decoration:none;
+    box-shadow:var(--shadow);
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.paper-link::after{
+    content:"↗";
+    flex:0 0 auto;
+    color:var(--accent-text);
+    font-size:15px;
+}
+.paper-link:hover{
+    transform:translateY(-2px);
+    border-color:var(--primary);
+    background:var(--tint);
+}
+.paper-count .external-note{
+    display:block;
+    margin-top:5px;
+    color:var(--muted);
+    font-size:12px;
+    font-weight:400;
+}
 
 /* =====================================================
    Round 3 additions

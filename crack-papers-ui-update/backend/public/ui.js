@@ -35,7 +35,7 @@
 
     if (container && backBtn) {
 
-        var SOON_YEARS = [2025, 2026];   // years shown as "Coming soon" until the PDF is added
+        var SOON_YEARS = [2025, 2026];
         var KEY_RECENT = "cpRecent";   // [{exam, year, url}]
         var KEY_OPENED = "cpOpened";   // {"NEET-2024": true}
 
@@ -69,6 +69,8 @@
             return h1 ? h1.textContent.replace(/\s*Papers\s*$/i, "").trim().toUpperCase() : "";
         }
         function yearOf(btn) {
+            var dataYear = parseInt(btn.getAttribute("data-year"), 10);
+            if (!isNaN(dataYear)) { return dataYear; }
             var m = btn.textContent.match(/\b(19|20)\d{2}\b/);
             return m ? parseInt(m[0], 10) : null;
         }
@@ -140,22 +142,32 @@
 
         /* ----- live paper counts (read-only call to the existing endpoint) ----- */
         fetch("/api/papers")
-            .then(function (r) { return r.json(); })
+            .then(function (r) {
+                if (!r.ok) { throw new Error("Paper request failed with status " + r.status); }
+                return r.json();
+            })
             .then(function (papers) {
                 if (!Array.isArray(papers)) { return; }
 
+                var externalPapers = Array.isArray(window.EXTERNAL_PAPERS) ? window.EXTERNAL_PAPERS : [];
+                var allPapers = papers.concat(externalPapers);
                 var total = document.getElementById("stat-total");
-                if (total) { total.textContent = papers.length; }
+                if (total) { total.textContent = allPapers.length; }
 
                 document.querySelectorAll(".exam-meta[data-exam]").forEach(function (el) {
                     var exam = el.getAttribute("data-exam");
-                    var years = papers
+                    var years = allPapers
                         .filter(function (p) { return String(p.exam).toUpperCase() === exam; })
                         .map(function (p) { return p.year; })
+                        .filter(function (year, index, list) { return list.indexOf(year) === index; })
                         .sort(function (a, b) { return a - b; });
 
                     if (years.length) {
-                        el.textContent = years.length + " papers · " + years[0] + " – " + years[years.length - 1];
+                        var paperCount = allPapers.filter(function (p) {
+                            return String(p.exam).toUpperCase() === exam;
+                        }).length;
+                        el.textContent = years.length + " years · " + years[0] + " – " + years[years.length - 1];
+                        el.title = paperCount + " individual papers";
                     }
 
                     var missing = SOON_YEARS.filter(function (y) { return years.indexOf(y) === -1; });
@@ -167,7 +179,11 @@
                     }
                 });
             })
-            .catch(function () { /* keep the default text */ });
+            .catch(function (error) {
+                console.error("Could not load paper counts:", error);
+                var total = document.getElementById("stat-total");
+                if (total) { total.textContent = "Unavailable"; }
+            });
 
         /* ----- switch greeting/hint when an exam is opened ----- */
         new MutationObserver(function () {
@@ -210,7 +226,15 @@
             if (!container.querySelector(".paper-count")) {
                 var count = document.createElement("p");
                 count.className = "paper-count";
-                count.textContent = years.length + (years.length === 1 ? " paper" : " papers") + " available";
+                var paperCount = container.querySelectorAll(".year-btn, .paper-link").length;
+                count.textContent = years.length + (years.length === 1 ? " year" : " years") +
+                    " · " + paperCount + (paperCount === 1 ? " paper" : " papers") + " available";
+                if (container.querySelector(".external-paper")) {
+                    var note = document.createElement("span");
+                    note.className = "external-note";
+                    note.textContent = "External links open direct PDF files; no external sign-in is required.";
+                    count.appendChild(note);
+                }
                 container.insertBefore(count, grid);
             }
 
@@ -281,10 +305,13 @@
 
         /* ----- remember which sheet was opened ----- */
         container.addEventListener("click", function (e) {
-            var btn = e.target.closest(".year-btn");
+            var btn = e.target.closest(".year-btn, .paper-link");
             if (!btn) { return; }
             remember(currentExam(), yearOf(btn), urlOf(btn));
-            btn.classList.add("opened");
+            var yearButton = btn.classList.contains("year-btn")
+                ? btn
+                : btn.closest(".year-item").querySelector(".year-btn");
+            if (yearButton) { yearButton.classList.add("opened"); }
             updateProgress();
         });
     }
